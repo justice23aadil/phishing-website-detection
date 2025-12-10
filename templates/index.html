@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mohit anil aadil - Phishing Analysis</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Roboto+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="cyber-container">
+        <!-- Header -->
+        <header class="cyber-header">
+            <div class="logo">
+                <i class="fas fa-shield-virus"></i> CYBERGUARD
+            </div>
+            <div class="status">SYSTEM ONLINE</div>
+        </header>
+
+        <!-- Main Input Area -->
+        <main>
+            <section class="scan-section">
+                <div class="scanner-frame">
+                    <form id="predictForm">
+                        <div class="input-wrapper">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="urlInput" placeholder="Enter target URL for analysis..." required
+                                autocomplete="off">
+                            <button type="submit" class="scan-btn">INITIATE SCAN</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Analysis Pipeline (Hidden by default) -->
+            <div id="pipeline" class="pipeline-container hidden">
+
+                <!-- Step 1: Tokenization -->
+                <div class="pipeline-step" id="step1">
+                    <div class="t-line"></div>
+                    <div class="step-header">
+                        <i class="fas fa-cut"></i> PHASE 1: TOKEN EXTRACTION
+                    </div>
+                    <div class="step-content" id="tokensContainer">
+                        <!-- Tokens injected here -->
+                    </div>
+                </div>
+
+                <!-- Step 2: Stemming -->
+                <div class="pipeline-step" id="step2">
+                    <div class="t-line"></div>
+                    <div class="step-header">
+                        <i class="fas fa-compress-arrows-alt"></i> PHASE 2: FEATURE NORMALIZATION (STEMMING)
+                    </div>
+                    <div class="step-content" id="stemsContainer">
+                        <!-- Stems injected here -->
+                    </div>
+                </div>
+
+                <!-- Final Result -->
+                <div class="pipeline-step result-step" id="finalResult">
+                    <div class="result-card" id="resultCard">
+                        <div class="verdict-icon">
+                            <i id="verdictIcon" class="fas fa-question"></i>
+                        </div>
+                        <div class="verdict-text">
+                            <h2 id="verdictTitle">ANALYZING...</h2>
+                            <div class="confidence-meter">
+                                <span>CONFIDENCE:</span>
+                                <div class="meter-bar">
+                                    <div id="confidenceFill" class="meter-fill"></div>
+                                </div>
+                                <span id="confidenceValue">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Overlay Loader -->
+    <div id="loaderOverlay" class="loader-overlay hidden">
+        <div class="cyber-spinner"></div>
+        <div class="loading-text">DECRYPTING URL...</div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
